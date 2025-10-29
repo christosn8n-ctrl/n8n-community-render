@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: n8n-community
+    env: docker
+    image: n8nio/n8n:latest
+    disk:
+      name: n8n-data
+      mountPath: /home/node/.n8n
+      sizeGB: 1
+    envVars:
+      - key: N8N_DEPLOYMENT_TYPE
+        value: community
+      - key: N8N_BASIC_AUTH_ACTIVE
+        value: "true"
+      - key: N8N_BASIC_AUTH_USER
+        value: christos369
+      - key: N8N_BASIC_AUTH_PASSWORD
+        value: Solely@123
+      - key: N8N_HOST
+        value: 0.0.0.0
+      - key: N8N_PORT
+        value: "5678"
+      - key: N8N_PROTOCOL
+        value: https
